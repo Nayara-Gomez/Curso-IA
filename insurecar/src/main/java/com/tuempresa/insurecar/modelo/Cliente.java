@@ -6,6 +6,10 @@ import lombok.*;
 
 @Entity
 @Getter @Setter
+@Views({
+    @View(members="dni, nombre, apellidos"),
+    @View(name="simple", members="dni, nombre")
+})
 public class Cliente {
 
     @Id

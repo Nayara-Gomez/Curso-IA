@@ -12,17 +12,17 @@ import java.util.*;
 public class Poliza {
 
     @Id
-    @GeneratedValue(generator="system-uuid")
-    @GenericGenerator(name="system-uuid", strategy="uuid")
+    @Column(length=20)
     String numero;
 
-    @Column(length=15)
     @ManyToOne
-    //@ReferenceView("simple")
+    @Required
+    @ReferenceView("simple")
     Cliente cliente;
 
     @ManyToOne
-    //@ReferenceView("simple")
+    @Required
+    @ReferenceView("simple")
     Vehiculo vehiculo;
 
     @Required
