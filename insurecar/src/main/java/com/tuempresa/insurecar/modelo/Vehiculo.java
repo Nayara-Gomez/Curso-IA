@@ -6,6 +6,10 @@ import lombok.*;
 
 @Entity
 @Getter @Setter
+@Views({
+    @View(members="matricula; marca; modelo; anio; color"),
+    @View(name="simple", members="matricula; marca")
+})
 public class Vehiculo {
 
     @Id
@@ -16,11 +20,11 @@ public class Vehiculo {
     @Required
     String matricula;
 
-    @Column(length=50)
+    @Column(length=30)
     @Required
     String marca;
 
-    @Column(length=50)
+    @Column(length=30)
     String modelo;
 
     int anio;
